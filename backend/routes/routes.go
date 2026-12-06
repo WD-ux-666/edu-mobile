@@ -1,0 +1,22 @@
+// routes/routes.go
+// 路由注册 —— Node.js 对应：app.use('/api/auth', authRouter)
+package routes
+
+import (
+	"net/http"
+
+	"github.com/gin-gonic/gin"
+
+	"github.com/WD-ux-666/edu-mobile/backend/handlers"
+)
+
+// Setup 注册所有路由
+func Setup(r *gin.Engine) {
+	// 健康检查（方便你在浏览器里试 http://localhost:3000/api/health）
+	r.GET("/api/health", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"code": 0, "message": "ok", "data": "服务运行中"})
+	})
+
+	// 登录
+	r.POST("/api/auth/login", handlers.Login)
+}
