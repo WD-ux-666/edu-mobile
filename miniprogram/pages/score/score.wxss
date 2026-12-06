@@ -1,0 +1,41 @@
+/* pages/score/score.wxss */
+.loading, .empty {
+  text-align: center;
+  padding: 60rpx;
+  color: #999;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  margin: 16rpx 20rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+}
+
+.sub {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+.score {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.score.ok   { color: #35a15a; }
+.score.fail { color: #d93025; }

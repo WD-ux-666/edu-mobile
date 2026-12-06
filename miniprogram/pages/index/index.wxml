@@ -1,0 +1,11 @@
+<!-- pages/index/index.wxml -->
+<view class="card">
+  <view class="section-title">个人中心</view>
+  <view wx:if="{{user}}">
+    <text>{{user.name}}（{{user.no}}）</text>
+  </view>
+  <view wx:else>
+    <text>未登录，点击</text>
+    <navigator url="/pages/login/login" open-type="navigateTo">这里登录</navigator>
+  </view>
+</view>

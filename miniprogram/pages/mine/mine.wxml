@@ -1,0 +1,14 @@
+<!-- pages/mine/mine.wxml -->
+<view class="card">
+  <view class="section-title">账号信息</view>
+  <view wx:if="{{user}}">
+    <text>姓名：{{user.name}}</text>
+    <text>学号：{{user.no}}</text>
+  </view>
+  <view wx:else>
+    <text>未登录</text>
+    <navigator url="/pages/login/login" open-type="navigateTo">去登录</navigator>
+  </view>
+</view>
+
+<button class="btn-logout" bindtap="onLogout" wx:if="{{user}}">退出登录</button>

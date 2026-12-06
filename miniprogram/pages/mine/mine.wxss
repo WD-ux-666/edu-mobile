@@ -1,0 +1,12 @@
+/* pages/mine/mine.wxss */
+.btn-logout {
+  margin: 40rpx;
+  background: #fff;
+  color: #d93025;
+  border-radius: 48rpx;
+  border: 1rpx solid #d93025;
+}
+
+.btn-logout::after {
+  border: none;
+}

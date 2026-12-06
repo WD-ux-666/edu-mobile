@@ -1,0 +1,31 @@
+<!-- pages/login/login.wxml -->
+<view class="login-box">
+  <view class="brand">
+    <text class="title">教务通</text>
+    <text class="sub">毕业设计 · 移动版</text>
+  </view>
+
+  <view class="form">
+    <input
+      class="input"
+      placeholder="请输入学号"
+      value="{{username}}"
+      data-field="username"
+      bindinput="onInput"
+    />
+    <input
+      class="input"
+      password
+      placeholder="请输入密码"
+      value="{{password}}"
+      data-field="password"
+      bindinput="onInput"
+    />
+    <button
+      class="btn-primary"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+      bindtap="onLogin"
+    >登 录</button>
+  </view>
+</view>
