@@ -5,15 +5,21 @@
 
 USE edu_mobile;
 
--- --- 用户：先删再插，方便反复重置 ---
-DELETE FROM users;
+-- 关外键检查，用 TRUNCATE 重置自增 ID 到 1
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE schedules;
+TRUNCATE TABLE scores;
+TRUNCATE TABLE courses;
+TRUNCATE TABLE users;
+SET FOREIGN_KEY_CHECKS = 1;
+
+-- --- 用户 ---
 INSERT INTO users (username, password, name, role, college, major, grade, class_name) VALUES
-('20260001', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '张三', 'student', '计算机学院', '软件工程', '2024', '软工2401'),
-('20260002', '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '李四', 'student', '计算机学院', '软件工程', '2024', '软工2401'),
-('admin',     '$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '系统管理员', 'admin',   NULL,          NULL,      NULL,   NULL);
+('20260001', '$2a$10$BiAiKoZRxVC4wK3XrXDbauHpAQliObCS5LxmqKYT6tIzmcFu9QfNe', '张三', 'student', '计算机学院', '软件工程', '2024', '软工2401'),
+('20260002', '$2a$10$BiAiKoZRxVC4wK3XrXDbauHpAQliObCS5LxmqKYT6tIzmcFu9QfNe', '李四', 'student', '计算机学院', '软件工程', '2024', '软工2401'),
+('admin',     '$2a$10$BiAiKoZRxVC4wK3XrXDbauHpAQliObCS5LxmqKYT6tIzmcFu9QfNe', '系统管理员', 'admin',   NULL,          NULL,      NULL,   NULL);
 
 -- --- 课程 ---
-DELETE FROM courses;
 INSERT INTO courses (course_code, name, teacher, credit, semester) VALUES
 ('CS101', '高等数学',   '张老师', 4.0, '2026-2027-1'),
 ('CS102', '大学英语',   '李老师', 3.0, '2026-2027-1'),
@@ -24,7 +30,6 @@ INSERT INTO courses (course_code, name, teacher, credit, semester) VALUES
 
 -- --- 张三的课表（第 15 周为例，覆盖 1-16 周） ---
 -- 假设 张三 id=1, 课程 id 对应上面插入顺序
-DELETE FROM schedules;
 INSERT INTO schedules (user_id, course_id, week, day_of_week, start_period, end_period, classroom) VALUES
 -- 周一：高数 + 英语
 (1, 1, 15, 1, 1, 2, 'A101'),
@@ -45,7 +50,6 @@ INSERT INTO schedules (user_id, course_id, week, day_of_week, start_period, end_
 (1, 5, 14, 5, 3, 4, '机房2');
 
 -- --- 成绩 ---
-DELETE FROM scores;
 INSERT INTO scores (user_id, course_id, score, semester) VALUES
 (1, 1, 92.5, '2026-2027-1'),
 (1, 2, 85.0, '2026-2027-1'),

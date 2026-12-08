@@ -37,7 +37,7 @@ func Login(c *gin.Context) {
 		return
 	}
 
-	token := jwt.NewWithClaims(jwt.SigningMethodES256, jwt.MapClaims{
+	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"sub":  user.ID,
 		"role": user.Role,
 		"exp":  time.Now().Add(24 * time.Hour).Unix(),
@@ -49,8 +49,8 @@ func Login(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"code":     0,
-		"messsage": "ok",
+		"code":    0,
+		"message": "ok",
 		"data": gin.H{
 			"token": tokenStr,
 			"user": gin.H{

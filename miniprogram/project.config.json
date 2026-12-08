@@ -1,5 +1,5 @@
 {
-  "appid": "touristappid",
+  "appid": "wxfc050852a85277ed",
   "projectname": "edu-mini",
   "description": "毕业设计 · 教务系统小程序版",
   "compileType": "miniprogram",
@@ -24,11 +24,24 @@
     "disableUseStrict": false,
     "minifyWXML": true,
     "showES6CompileOption": false,
-    "useCompilerPlugins": false
+    "useCompilerPlugins": false,
+    "compileWorklet": false,
+    "localPlugins": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
   },
   "condition": {},
   "editorSetting": {
     "tabIndent": "insertSpaces",
     "tabSize": 2
+  },
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
   }
 }
