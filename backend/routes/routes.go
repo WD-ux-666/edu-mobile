@@ -8,6 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"github.com/WD-ux-666/edu-mobile/backend/handlers"
+	"github.com/WD-ux-666/edu-mobile/backend/middleware"
 )
 
 // Setup 注册所有路由
@@ -17,6 +18,15 @@ func Setup(r *gin.Engine) {
 		c.JSON(http.StatusOK, gin.H{"code": 0, "message": "ok", "data": "服务运行中"})
 	})
 
-	// 登录
-	r.POST("/api/auth/login", handlers.Login)
+	api := r.Group("/api")
+	{
+		api.POST("/auth/login", handlers.Login)
+
+		auth := api.Group("")
+		auth.Use(middleware.Auth())
+		{
+			auth.GET("/schedule", handlers.GetSchedule)
+		}
+	}
+
 }

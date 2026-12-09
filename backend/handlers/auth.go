@@ -12,8 +12,6 @@ import (
 	"github.com/WD-ux-666/edu-mobile/backend/models"
 )
 
-var jwtSecret = []byte("edu-mobile-secret-key-change-me")
-
 type loginRequest struct {
 	Username string `json:"username" binding:"required"`
 	Password string `json:"password" binding:"required"`
@@ -42,7 +40,7 @@ func Login(c *gin.Context) {
 		"role": user.Role,
 		"exp":  time.Now().Add(24 * time.Hour).Unix(),
 	})
-	tokenStr, err := token.SignedString(jwtSecret)
+	tokenStr, err := token.SignedString(config.JWTSecret)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"code": 1, "message": "生成令牌失败"})
 		return
