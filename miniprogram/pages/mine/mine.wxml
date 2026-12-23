@@ -2,8 +2,13 @@
 <view class="card">
   <view class="section-title">账号信息</view>
   <view wx:if="{{user}}">
-    <text>姓名：{{user.name}}</text>
-    <text>学号：{{user.no}}</text>
+    <view  class="row"><text class="label">姓名</text><text class="value">{{user.name}}</text></view>
+    <view  class="row"><text class="label">学号</text><text class="value">{{user.username}}</text></view>
+    <view  class="row"><text class="label">学院</text><text class="value">{{user.college}}</text></view>
+    <view  class="row"><text class="label">专业</text><text class="value">{{user.major}}</text></view>
+    <view  class="row"><text class="label">年级</text><text class="value">{{user.grade}}</text></view>
+    <view  class="row"><text class="label">班级</text><text class="value">{{user.class_name}}</text></view>
+    
   </view>
   <view wx:else>
     <text>未登录</text>

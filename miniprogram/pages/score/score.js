@@ -7,7 +7,7 @@ Page({
   async onLoad() {
     try {
       const data = await getScores()
-      this.setData({ list: data || [] })
+      this.setData({ list: data.list || [] })
     } catch (_e) {
       // request.js 已弹 toast
     } finally {

@@ -11,6 +11,7 @@ TRUNCATE TABLE schedules;
 TRUNCATE TABLE scores;
 TRUNCATE TABLE courses;
 TRUNCATE TABLE users;
+TRUNCATE TABLE announcements;
 SET FOREIGN_KEY_CHECKS = 1;
 
 -- --- 用户 ---
@@ -60,3 +61,14 @@ INSERT INTO scores (user_id, course_id, score, semester) VALUES
 -- 上学期历史成绩
 (1, 1, 87.0, '2025-2026-2'),
 (1, 3, 91.0, '2025-2026-2');
+
+INSERT INTO announcements (title, content, category, published_at) VALUES
+('关于 2026-2027 学年第一学期期末考试安排的通知',
+ '各位同学：\n\n本学期期末考试将于第 17 周进行，具体安排请登录教务系统查看。\n\n请提前做好复习准备。',
+ '教务', '2026-12-18 09:00:00'),
+('图书馆元旦开放时间调整',
+ '元旦假期期间，图书馆开放时间调整为 9:00-17:00，请各位同学合理安排学习时间。',
+ '通知', '2026-12-20 14:30:00'),
+('校园歌手大赛开始报名',
+ '校园歌手大赛即日起开始报名，报名截止时间为 12 月 30 日，欢迎同学们踊跃参加。',
+ '活动', '2026-12-22 10:00:00');

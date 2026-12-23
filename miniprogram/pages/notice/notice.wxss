@@ -1,0 +1,46 @@
+/* pages/notice/notice.wxss */
+.loading, .empty {
+  text-align: center;
+  padding: 60rpx;
+  color: #999;
+}
+
+.list {
+  padding: 20rpx;
+}
+
+.item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.tag {
+  flex: none;
+  margin-right: 12rpx;
+  padding: 4rpx 12rpx;
+  font-size: 22rpx;
+  color: #3a4a6b;
+  background: #eef1f7;
+  border-radius: 8rpx;
+}
+
+.title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.4;
+}
+
+.date {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #999;
+}

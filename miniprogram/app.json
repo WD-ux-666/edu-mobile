@@ -4,7 +4,9 @@
     "pages/index/index",
     "pages/schedule/schedule",
     "pages/score/score",
-    "pages/mine/mine"
+    "pages/mine/mine",
+    "pages/notice/notice",
+    "pages/notice/detail"
   ],
   "window": {
     "navigationBarBackgroundColor": "#3a4a6b",

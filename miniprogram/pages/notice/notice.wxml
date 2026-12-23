@@ -1,0 +1,20 @@
+<!-- pages/notice/notice.wxml -->
+<view wx:if="{{loading}}" class="loading">加载中…</view>
+
+<view wx:elif="{{list.length === 0}}" class="empty">暂无公告</view>
+
+<view wx:else class="list">
+  <view
+    class="item"
+    wx:for="{{list}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="openDetail"
+  >
+    <view class="top">
+      <text class="tag">{{item.category}}</text>
+      <text class="title">{{item.title}}</text>
+    </view>
+    <text class="date">{{item.published_at}}</text>
+  </view>
+</view>

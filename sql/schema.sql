@@ -81,3 +81,12 @@ CREATE TABLE scores (
   CONSTRAINT fk_scores_user   FOREIGN KEY (user_id)   REFERENCES users   (id) ON DELETE CASCADE,
   CONSTRAINT fk_scores_course FOREIGN KEY (course_id) REFERENCES courses (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='成绩表';
+
+CREATE TABLE announcements (
+  id           BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  title        VARCHAR(128) NOT NULL COMMENT '标题',
+  content      TEXT NOT NULL COMMENT '正文',
+  category     VARCHAR(32) NOT NULL DEFAULT '通知' COMMENT '通知 | 教务 | 活动',
+  published_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发布时间',
+  INDEX idx_published_at (published_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='公告表';

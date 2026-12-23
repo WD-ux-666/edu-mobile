@@ -26,7 +26,10 @@ func Setup(r *gin.Engine) {
 		auth.Use(middleware.Auth())
 		{
 			auth.GET("/schedule", handlers.GetSchedule)
+			auth.GET("/score/list", handlers.GetScores)
+			auth.GET("/user/profile", handlers.GetProfile)
+			auth.GET("/announcement/list", handlers.GetAnnouncements)
+			auth.GET("/announcement/detail", handlers.GetAnnouncementsDetail)
 		}
 	}
-
 }

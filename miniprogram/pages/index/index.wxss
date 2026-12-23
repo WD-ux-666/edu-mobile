@@ -1,1 +1,16 @@
 /* pages/index/index.wxss */
+.entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.entry-title {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.entry-arrow {
+  font-size: 32rpx;
+  color: #999;
+}

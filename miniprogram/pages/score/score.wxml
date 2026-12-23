@@ -1,12 +1,14 @@
 <!-- pages/score/score.wxml -->
 <view wx:if="{{loading}}" class="loading">加载中…</view>
 
-<view class="item" wx:for="{{list}}" wx:key="name">
+<view class="item" wx:for="{{list}}" wx:key="id">
   <view class="left">
     <text class="name">{{item.name}}</text>
     <text class="sub">{{item.term}} · {{item.credit}}学分</text>
   </view>
-  <text class="score {{item.score >= 60 ? 'ok' : 'fail'}}">{{item.score}}</text>
+    <text class="score {{item.score === null ? 'pending' : (item.score >= 60 ? 'ok' : 'fail')}}">
+    {{item.score === null ? '未出分' : item.score}}
+    </text>
 </view>
 
 <view wx:if="{{!loading && list.length === 0}}" class="empty">暂无成绩数据</view>

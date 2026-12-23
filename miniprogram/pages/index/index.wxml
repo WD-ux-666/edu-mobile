@@ -2,10 +2,15 @@
 <view class="card">
   <view class="section-title">个人中心</view>
   <view wx:if="{{user}}">
-    <text>{{user.name}}（{{user.no}}）</text>
+    <text>{{user.name}}（{{user.username}}）</text>
   </view>
   <view wx:else>
     <text>未登录，点击</text>
     <navigator url="/pages/login/login" open-type="navigateTo">这里登录</navigator>
   </view>
+</view>
+
+<view class="card entry" bindtap="goNotice">
+  <text class="entry-title">通知公告</text>
+  <text class="entry-arrow">›</text>
 </view>
